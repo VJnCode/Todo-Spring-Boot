@@ -9,7 +9,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
-//@RequestMapping("/tasks")
+@RestController
+@RequestMapping("/tasks")
 public class TaskController {
     private final TaskService taskService;
 
@@ -33,7 +34,7 @@ public class TaskController {
     @GetMapping("/{id}/delete")
     public String deleteTask(@PathVariable Long id){
         taskService.deleteTask(id);
-        return "redirect:/";
+        return "redirect:/  ";
     }
 
     @GetMapping("/{id}/toggle")
